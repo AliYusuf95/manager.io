@@ -8,8 +8,8 @@ RUN apk --no-cache add curl
 
 # Download and extract ManagerServer binary
 RUN if [ "$TARGETPLATFORM" = "linux/arm64" ] ; then TARGET=arm64; else TARGET=x64 ; fi; \
-    echo "https://github.com/Manager-io/Manager/releases/download/${MANAGER_VERSION}/ManagerServer-linux-${TARGET}.tar.gz"; \
-    curl -L "https://github.com/Manager-io/Manager/releases/download/${MANAGER_VERSION}/ManagerServer-linux-${TARGET}.tar.gz" --output /tmp/manager-server.tar.gz; \
+    echo "https://github.com/managerhq/Manager/releases/download/${MANAGER_VERSION}/ManagerServer-linux-${TARGET}.tar.gz"; \
+    curl -L "https://github.com/managerhq/Manager/releases/download/${MANAGER_VERSION}/ManagerServer-linux-${TARGET}.tar.gz" --output /tmp/manager-server.tar.gz; \
     mkdir /tmp/manager-server/; \
     tar -xvzf /tmp/manager-server.tar.gz -C /tmp/manager-server/
 

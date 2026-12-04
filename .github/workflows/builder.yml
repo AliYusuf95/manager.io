@@ -35,7 +35,7 @@ jobs:
       - name: Get Latest Release Tag
         id: tag
         run: |
-          LATEST_RELEASE_TAG=$(curl -sL https://api.github.com/repos/Manager-io/Manager/releases/latest | jq -r '.tag_name')
+          LATEST_RELEASE_TAG=$(curl -sL https://api.github.com/repos/managerhq/Manager/releases/latest | jq -r '.tag_name')
           echo "Latest Release Tag: $LATEST_RELEASE_TAG"
           RELEASE_TAG=$(echo "${LATEST_RELEASE_TAG}" | sed 's/[~,%@+;:/ ]//g')
           echo "Sanitized Release Tag: $RELEASE_TAG"
@@ -57,13 +57,13 @@ jobs:
           if [[ -z "$HAS_PREVIOUS_RELEASE" ]]; then
             # No previous release, include all changes
             echo "New build, include all changes"
-            CHANGES=$(curl -sL https://api.github.com/repos/Manager-io/Manager/releases | jq -r '.[].body | select(. != "no message #")' | tr '\n' '\0' | sort -u | tr '\0' '\n')
+            CHANGES=$(curl -sL https://api.github.com/repos/managerhq/Manager/releases | jq -r '.[].body | select(. != "no message #")' | tr '\n' '\0' | sort -u | tr '\0' '\n')
           else
             PREVIOUS_RELEASE=$(echo "${HAS_PREVIOUS_RELEASE}" | sed 's/[v~,%@+;:/ ]//g')
             # Include changes since last release
             echo "Include changes from $PREVIOUS_RELEASE"
-            CHANGES=$(curl -sL https://api.github.com/repos/Manager-io/Manager/releases |
-              jq --arg v "$PREVIOUS_RELEASE" -r 'def parse($i): $i | [sub("(?<a>[0-9]+).(?<b>[0-9]+).(?<c>[0-9]+).(?<d>[0-9]+)"; "\(.a)", "\(.b)", "\(.c)", "\(.d)")] | map(tonumber); .[] | select(parse(.tag_name) > parse($v)) | .body | select(. != "no message #")' |
+            CHANGES=$(curl -sL https://api.github.com/repos/managerhq/Manager/releases |
+              jq --arg v "$PREVIOUS_RELEASE" -r 'def parse($i): [$i | scan("[0-9]+") | tonumber]; .[] | select(parse(.tag_name) > parse($v)) | .body | select(. != "no message #")' |
               tr '\n' '\0' | sort -u | tr '\0' '\n')
           fi
 

@@ -9,7 +9,7 @@ Manager is free accounting software for small business. Updated periodically usi
 
 ## APP
 
-Dockerized [manager.io](https://www.manager.io) server edition from the offical manager.io [repository](https://github.com/Manager-io/Manager)
+Dockerized [manager.io](https://www.manager.io) server edition from the offical manager.io [repository](https://github.com/managerhq/Manager)
 
 The data is stored on a external volume `/data`
 
