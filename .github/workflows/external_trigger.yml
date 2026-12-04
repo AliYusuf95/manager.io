@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       REPO_BASE: ${{ github.repository }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       IMAGE_TAG: latest
 
     steps:
@@ -17,7 +18,7 @@ jobs:
 
       - name: Retrieve External Version
         run: |
-          EXT_RELEASE=$(curl -sL https://api.github.com/repos/managerhq/Manager/releases/latest | jq -r '.tag_name')
+          EXT_RELEASE=$(curl -sL -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/managerhq/Manager/releases/latest | jq -r '.tag_name')
           if [ -z "${EXT_RELEASE}" ] || [ "${EXT_RELEASE}" == "null" ]; then
             echo "> [!WARNING]" >> $GITHUB_STEP_SUMMARY
             echo "> Can't retrieve external version, exiting." >> $GITHUB_STEP_SUMMARY

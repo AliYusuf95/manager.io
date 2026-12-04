@@ -11,7 +11,7 @@ Manager es un software de contabilidad gratuito para pequeñas empresas. Se actu
 
 ## APP
 
-Edición servidor de [manager.io](https://www.manager.io) contenedorizada desde el [repositorio](https://github.com/Manager-io/Manager) oficial de manager.io
+Edición servidor de [manager.io](https://www.manager.io) contenedorizada desde el [repositorio](https://github.com/managerhq/Manager) oficial de manager.io
 
 Los datos se almacenan en un volumen externo `/data`
 
