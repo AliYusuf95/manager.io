@@ -13,6 +13,17 @@ Dockerized [manager.io](https://www.manager.io) server edition from the offical 
 
 The data is stored on a external volume `/data`
 
+### Why this image (vs. the official one)
+
+Manager now publishes an official image (`public.ecr.aws/manager/manager`). This one adds:
+
+- **Multi-arch:** `linux/amd64` and `linux/arm64` (the official image is arm64 only)
+- **PDF support out of the box:** Manager downloads Chrome at runtime when no browser is installed, but the official image has no Chrome libraries (`libnss3`, `libglib`, ...) and no fonts, so that download can't run or render Arabic. Here Debian's `chromium` plus Liberation and Noto fonts are preinstalled, so PDFs work offline, with Arabic, and nothing is downloaded into the container on first use
+- **Healthcheck** and the same SMTP/GC tweaks as the official image
+- **Docker Hub and GHCR** mirrors, rebuilt automatically when a new Manager release appears
+
+If you only run arm64 and don't need PDFs, the official image works too.
+
 ## RUNNING
 
 #### Simple run:
