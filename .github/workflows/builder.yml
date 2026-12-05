@@ -6,7 +6,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions: write-all
+    permissions:
+      contents: write # create the GitHub release
+      packages: write # push to ghcr.io
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -85,7 +87,6 @@ jobs:
             ${{ vars.DOCKERHUB_USERNAME }}/${{ env.REPO_NAME }}
             ghcr.io/${{ env.IMAGE_NAME }}
           tags: |
-            type=schedule
             type=sha,prefix={{branch}}-
             type=pep440,pattern={{version}},value=${{ steps.tag.outputs.RELEASE_TAG }}
             type=raw,value=latest,enable={{is_default_branch}}
@@ -99,6 +100,9 @@ jobs:
         with:
           platforms: linux/amd64, linux/arm64
           push: true
+          # attestations add untagged unknown/unknown manifests to every push
+          provenance: false
+          sbom: false
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: MANAGER_VERSION=${{ steps.tag.outputs.LATEST_RELEASE_TAG }}
